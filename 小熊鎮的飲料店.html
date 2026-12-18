@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>小熊鎮的飲料店</title>
+<meta name="claude:search" content="給國小高年級孩子的水彩繪本風理財經營遊戲。玩家扮演小熊店長，每天看天氣預報、進貨、定價、營業、看帳本，賺錢後存進小銀行領利息、升級店面，還會遇到冰箱壞掉、下雨、對手開店等突發狀況。類似模擬經營小遊戲（Lemonade Stand）。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5e9;--card:#fffdf8;--ink:#5a4636;--sub:#8a7664;--line:#e3d8c4;--green:#5f7d5a;--sage:#e1ecd8;--peach:#f8e5d3;--rose:#b5685a;--gold:#d9a441;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg) radial-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px;color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;padding:14px}
+h1,h2{font-family:"Noto Serif TC",serif;margin:0}h2{font-size:21px;margin-bottom:6px}h3{margin:0 0 6px;font-size:15px}
+small,.sub{color:var(--sub);font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto 10px}
+header h1{font-size:clamp(20px,4vw,30px)}header h1 i{color:var(--rose);font-style:normal}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;max-width:1040px;margin:0 auto}
+main.solo{grid-template-columns:minmax(0,1fr);max-width:760px}main.solo #side{display:none}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
+#stage{padding:0;overflow:hidden}
+#scene{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f3ecd8;border-bottom:1px dashed var(--line);user-select:none}
+#scene>svg,#scene>div{position:absolute;left:0;top:0;width:100%;height:100%}
+#spr,#wx,#tint,#paper,#hudbar{pointer-events:none}
+.spr{position:absolute;transform:translate(-50%,-100%);will-change:left}.spr svg{width:100%;display:block;overflow:visible}
+.bub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fffdf8;border:1.5px solid #b49a78;border-radius:14px;padding:1px 10px;font-size:clamp(11px,1.9vw,14px);white-space:nowrap;margin-bottom:3px;z-index:3}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translate(-50%,-100%) translateY(-1.2%)}}
+#tint{background:#e8913a;opacity:0;transition:opacity .6s;mix-blend-mode:multiply}
+#paper{opacity:.32;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rain{background-image:linear-gradient(100deg,transparent 47%,rgba(110,140,160,.6) 50%,transparent 53%);background-size:16px 40px;animation:rain .45s linear infinite}@keyframes rain{to{background-position:-16px 40px}}
+#hudbar{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;height:auto!important;gap:6px;flex-wrap:wrap}
+#hudbar span{background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:99px;padding:1px 11px;font-size:13px}
+#panel{padding:16px}
+button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 16px;min-height:42px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--green)}button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--green);color:#fff;border-color:var(--green)}.pri:hover:not(:disabled){filter:brightness(1.08)}
+.sm{min-height:34px;padding:3px 11px;font-size:14px}.row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.tot{border-top:1.5px dashed var(--line);margin-top:6px;padding-top:8px;font-size:18px}
+.say{display:flex;gap:10px;align-items:flex-start;background:var(--sage);border-radius:16px;padding:10px 14px;margin:8px 0 12px}.say .face{font-size:26px;line-height:1.2}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.steps span{font-size:12.5px;padding:1px 10px;border-radius:99px;background:#efe6d2;color:var(--sub)}.steps .on{background:var(--green);color:#fff}
+.wxbox{display:flex;gap:12px;align-items:center;background:var(--peach);border-radius:16px;padding:8px 14px;margin-bottom:10px;flex-wrap:wrap}.wxbox b{font-size:17px}
+.news{background:#fff3cf;border-radius:14px;padding:6px 12px;margin-bottom:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.it{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;background:#fff}
+.it svg{flex:none}.it .nm{font-weight:700}.it .btns{display:flex;gap:5px;margin-top:4px}
+.up{color:var(--rose);font-weight:700}.down{color:var(--green);font-weight:700}.warn{color:var(--rose)}
+.drow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1.5px dashed var(--line);flex-wrap:wrap}.drow .info{flex:1;min-width:170px}
+.step{display:flex;align-items:center;gap:6px}.step b{min-width:44px;text-align:center;font-size:19px}
+.meter{height:11px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:0;background:var(--rose);transition:width .5s}.meter.g i{background:var(--green)}
+.big{font:700 32px "Noto Serif TC",serif}.dream{background:var(--peach)}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:0}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.stat span{background:#f4ecda;border-radius:12px;padding:2px 12px;font-size:14px}
+#modal{position:fixed;inset:0;background:rgba(60,45,30,.5);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}#modal[hidden]{display:none}
+#box{background:var(--card);border-radius:24px;padding:22px;max-width:470px;width:100%;max-height:90vh;overflow:auto}#box button{margin:8px 8px 0 0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 16px;border-radius:16px;max-width:92vw;z-index:30;display:none;font-size:14px}
+.story{font:600 clamp(18px,3vw,23px)/1.8 "Noto Serif TC",serif;margin:2px 0 12px}
+.dots{display:flex;gap:6px;margin:6px 0 10px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--green)}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.choose button{display:block;text-align:center;padding:14px 10px;line-height:1.4;height:100%}.choose b{font-size:34px;display:block}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.how div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:center}.how b{display:block;font-size:30px}
+.card.tip{background:var(--sage)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wc" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/><feGaussianBlur stdDeviation=".6"/></filter>
+<filter id="wc2" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/><feGaussianBlur stdDeviation=".35"/></filter>
+</defs></svg>
+<header><h1>小熊鎮的飲料店 <i>✳</i></h1><span class="pill" id="daypill"></span></header>
+<main id="main" class="solo">
+<section><div class="card" id="stage"><div id="scene">
+<svg id="bg" viewBox="0 0 640 400" preserveAspectRatio="none"></svg><div id="spr"></div><svg id="fg" viewBox="0 0 640 400" preserveAspectRatio="none"></svg><div id="wx"></div><div id="tint"></div><div id="paper"></div><div id="hudbar" style="display:none"><span id="hclock"></span><span id="hwx"></span></div>
+</div><div id="panel"></div></div></section>
+<aside id="side">
+<div class="card"><h3>我的小錢包</h3><div class="big">🪙 <span id="coins">0</span> 枚</div></div>
+<div class="card dream"><h3 id="dname">夢想基金</h3><div class="row"><span>小銀行存了</span><b><span id="bank">0</span> / 150 枚</b></div><div class="meter g"><i id="bankbar"></i></div><small>每天晚上多 5% 利息</small></div>
+<div class="card"><h3 id="lvtxt">店鋪等級</h3><div class="meter g"><i id="lvbar"></i></div><small id="lvnext"></small></div>
+<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" onclick="showBook()">📒 學習手帳</button><button class="sm" onclick="showHow()">❓ 玩法</button></div>
+</aside></main>
+<div id="modal" hidden><div id="box"></div></div><div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)];
+const GOAL=150,RATE=.05,FEE=5,FEE_FROM=2,DAYLEN=40,EVT=[.36,.72],SAVE='bearshop_v1',LVC=[0,0,25,70,130];
+const ING={tea:{n:'紅茶',c:1,life:3,lv:1},lemon:{n:'檸檬',c:2,life:2,lv:1},ice:{n:'冰塊',c:1,life:1,lv:1},pearl:{n:'珍珠',c:2,life:2,lv:2},milk:{n:'鮮奶',c:3,life:1,lv:2},straw:{n:'草莓',c:4,life:1,lv:3},mango:{n:'芒果',c:5,life:2,lv:4}};
+const DR={lt:{n:'檸檬紅茶',r:['tea','lemon','ice'],ref:9,lv:1},pm:{n:'珍珠奶茶',r:['tea','pearl','milk'],ref:14,lv:2},sm:{n:'草莓牛奶',r:['straw','milk'],ref:15,lv:3},mg:{n:'芒果冰沙',r:['mango','ice','milk'],ref:19,lv:4}};
+const DREAMS=[{id:'lib',e:'📚',n:'森林圖書館',d:'讓所有小動物都有書可以看'},{id:'bal',e:'🎈',n:'環遊世界的熱氣球',d:'帶著大家去看看遠方'},{id:'park',e:'🎠',n:'小熊鎮遊樂園',d:'蓋一座大家都能玩的遊樂園'}];
+const UPS={sign:{e:'🪧',n:'彩色招牌',p:30,d:'更醒目，客人多 30%。'},fridge:{e:'🧊',n:'大冰箱',p:40,d:'所有材料多保存 1 天，浪費變少。'},press:{e:'🥤',n:'快速封口機',p:50,d:'每天最多服務 24 位客人（原本 16 位）。'}};
+const K={cost:['成本','進貨花的錢叫成本。一杯飲料的成本，就是裡面每樣材料的錢加起來。'],price:['定價','價格太高客人會嫌貴，太低又賺得少。要找到剛剛好的價格！'],profit:['利潤','賣東西的錢，減掉成本和其他花費，剩下的才是真正賺到的錢。'],waste:['浪費','材料放到壞掉，花的錢就拿不回來了。'],miss:['缺貨','材料不夠，客人買不到，這些錢就少賺了。'],predict:['預測','看天氣猜猜客人多不多，再決定進多少貨，這就是預測。'],fixed:['固定成本','不管有沒有賣出去，每天都要付的錢，像攤位費。'],save:['儲蓄和利息','把錢存進銀行，每天會多一點利息，錢就慢慢長大。'],emerg:['緊急預備金','突然的意外要花錢時，手邊有留一些錢，就不會慌張。'],want:['需要和想要','材料是「需要」，貼紙是「想要」。先顧好需要，再買想要的。'],invest:['投資','現在花錢升級店面，以後可以賺更多，這叫投資。要想想多久才能賺回來。'],market:['價格會變動','天氣和季節會讓材料變貴或變便宜。便宜時多買，也要想想會不會壞掉。'],compete:['競爭','別家店也會搶客人。降價、送小禮物都是辦法，各有各的代價。']};
+/* ---------- state ---------- */
+let S,S0=null,SIM=null,evc=[],last=0;
+const newL=()=>({rev:0,cogs:0,waste:0,fee:0,other:0,want:0,buy:0,sold:{},served:0,miss:0,rej:0,queue:0,lvUp:0});
+function fresh(){return{day:1,coins:40,bank:0,cups:0,level:1,stock:{tea:[],lemon:[],ice:[],pearl:[],milk:[],straw:[],mango:[]},price:{lt:8,pm:13,sm:14,mg:18},menu:{lt:true,pm:false,sm:false,mg:false},up:{sign:0,fridge:0,press:0},cards:{},helped:0,dream:0,phase:'story',pg:0,w:'sun',exp:11,news:null,mk:{},evs:[],L:newL(),disc:0,m:1,msg:'',seq:[]}}
+const lvOf=c=>{let l=1;for(let i=2;i<=4;i++)if(c>=LVC[i])l=i;return l};
+const life=k=>ING[k].life+(S.up.fridge?1:0),pr=k=>Math.max(1,Math.round(ING[k].c*(S.mk[k]||1)));
+const tot=k=>S.stock[k].length,can=k=>DR[k].r.every(r=>tot(r)>0),cnt=k=>Math.min(...DR[k].r.map(tot)),allStock=()=>Object.keys(ING).reduce((a,k)=>a+tot(k),0);
+const dcost=k=>DR[k].r.reduce((a,r)=>a+pr(r),0),cap=()=>16+(S.up.press?8:0);
+const unlocked=()=>Object.keys(DR).filter(k=>DR[k].lv<=S.level);
+function take(r){const a=S.stock[r];let bi=0;a.forEach((u,i)=>{if(u.a>a[bi].a)bi=i});return a.splice(bi,1)[0].c}
+const make=k=>DR[k].r.reduce((a,r)=>a+take(r),0);
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(snapState()))}catch(e){}}
+const snapState=()=>(S.phase==='open'&&S0)?JSON.parse(S0):S;
+window.claude?.hot?.snapshot?.(()=>({S:snapState()}));
+/* ---------- toast / modal / cards ---------- */
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',5200)}
+function learn(k){if(S.cards[k])return;S.cards[k]=1;toast('📒 學習手帳＋1：'+K[k][0]+'。'+K[k][1])}
+function modal(h){$('box').innerHTML=h;$('modal').hidden=false}function closeM(){$('modal').hidden=true}
+function showBook(){modal('<h2>📒 我的學習手帳</h2><small>玩遊戲的時候，遇到新的概念就會收集到。</small>'+Object.keys(K).map(k=>S.cards[k]?`<div class="row" style="display:block;border-bottom:1.5px dashed var(--line);padding:7px 0"><b>⭐ ${K[k][0]}</b><br><small>${K[k][1]}</small></div>`:`<div class="row" style="opacity:.45;padding:7px 0"><b>？？？</b><small>還沒遇到</small></div>`).join('')+'<button class="pri" onclick="closeM()">關閉</button>')}
+function showHow(){modal('<h2>怎麼玩？</h2>'+howHTML()+'<button class="pri" onclick="closeM()">知道了</button>')}
+const howHTML=()=>`<div class="how"><div><b>🧺</b>① 進貨<br><small>看天氣預報，買材料</small></div><div><b>🏷️</b>② 定價<br><small>決定賣什麼、賣多少</small></div><div><b>🧋</b>③ 營業<br><small>看客人買不買</small></div><div><b>📒</b>④ 帳本<br><small>算算今天賺多少</small></div></div><p>晚上可以把錢<b>存進小銀行</b>領利息，也可以<b>升級店面</b>。存滿 <b>${GOAL} 枚</b>，夢想就實現了！</p><small>每種飲料要用好幾種材料，缺一樣就做不出來。材料放太久會壞掉喔。</small>`;
+/* ---------- watercolor art ---------- */
+const IC={
+tea:'<rect x="12" y="14" width="24" height="28" rx="6" fill="#f3e9d3" stroke="#b49a78" stroke-width="1.5"/><rect x="14" y="8" width="20" height="8" rx="3" fill="#a67c52"/><rect x="16" y="24" width="16" height="14" rx="4" fill="#b8693a" opacity=".8"/><path d="M24 20c-4 0-6 3-6 4 4 0 6-2 6-4z" fill="#7fa36b"/>',
+lemon:'<ellipse cx="24" cy="27" rx="16" ry="12" fill="#f4d34f" stroke="#c9a52f" stroke-width="1.5" transform="rotate(-20 24 27)"/><path d="M36 15c4-1 5-4 5-6-4 0-6 3-5 6z" fill="#7fa36b"/><ellipse cx="19" cy="22" rx="4" ry="2" fill="#fff" opacity=".5"/>',
+ice:'<rect x="9" y="19" width="18" height="18" rx="4" fill="#cfe8f3" stroke="#8fb8cc" stroke-width="1.5" transform="rotate(-10 18 28)"/><rect x="24" y="12" width="15" height="15" rx="4" fill="#e1f2f8" stroke="#8fb8cc" stroke-width="1.5" transform="rotate(12 31 20)"/><path d="M14 25l5-3" stroke="#fff" stroke-width="2"/>',
+pearl:'<circle cx="16" cy="31" r="8" fill="#5b3b2c"/><circle cx="32" cy="31" r="8" fill="#6b4634"/><circle cx="24" cy="18" r="8" fill="#4d3226"/><circle cx="13.5" cy="28.5" r="2" fill="#fff" opacity=".5"/><circle cx="29.5" cy="28.5" r="2" fill="#fff" opacity=".5"/><circle cx="21.5" cy="15.5" r="2" fill="#fff" opacity=".5"/>',
+milk:'<path d="M17 12h14v6l4 6v16a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V24l4-6z" fill="#fffdf8" stroke="#b9c9d4" stroke-width="1.5"/><rect x="17" y="8" width="14" height="6" rx="2" fill="#7fb0d6"/><rect x="15" y="28" width="18" height="9" rx="2" fill="#dcebf5"/>',
+straw:'<path d="M24 43C10 35 7 22 11 18c4-4 10-2 13 0 3-2 9-4 13 0 4 4 1 17-13 25z" fill="#e0606a" stroke="#b9444f" stroke-width="1.5"/><path d="M15 15c3-6 7-6 9-3 2-3 6-3 9 3-4 2-14 2-18 0z" fill="#6fa05f"/><circle cx="18" cy="26" r="1.2" fill="#f8e08a"/><circle cx="28" cy="25" r="1.2" fill="#f8e08a"/><circle cx="23" cy="33" r="1.2" fill="#f8e08a"/>',
+mango:'<path d="M9 29c0-13 11-19 21-16 9 3 10 13 4 21-6 8-25 8-25-5z" fill="#f7b24a" stroke="#d98b2a" stroke-width="1.5"/><path d="M30 13c3-4 7-4 9-3-1 4-5 6-9 3z" fill="#7fa36b"/><ellipse cx="18" cy="24" rx="4.5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-30 18 24)"/>'};
+const cup=(liq,top)=>`<path d="M12 15h24l-3 28H15z" fill="#fff" fill-opacity=".55" stroke="#b49a78" stroke-width="1.5"/>${liq}<rect x="10" y="10" width="28" height="6" rx="3" fill="#f3e9d3" stroke="#b49a78" stroke-width="1.2"/><path d="M28 10l5-9" stroke="#e08a7a" stroke-width="3" stroke-linecap="round"/>${top||''}`;
+IC.lt=cup('<path d="M14 22h20l-2 20H16z" fill="#d58a45"/><rect x="19" y="26" width="7" height="7" rx="2" fill="#e4f2f8" opacity=".85"/>','<circle cx="36" cy="16" r="6" fill="#f4d34f" stroke="#c9a52f"/><path d="M36 10v12M30 16h12" stroke="#fff" opacity=".6"/>');
+IC.pm=cup('<path d="M14 22h20l-2 20H16z" fill="#cda27c"/><circle cx="20" cy="39" r="3" fill="#4d3226"/><circle cx="27" cy="39" r="3" fill="#5b3b2c"/><circle cx="24" cy="34" r="3" fill="#4d3226"/><circle cx="29" cy="33" r="2.5" fill="#5b3b2c"/>');
+IC.sm=cup('<path d="M14 22h20l-2 20H16z" fill="#f4a9b4"/><path d="M15 30h18" stroke="#fff" opacity=".5" stroke-width="2"/>','<path d="M30 14c0 4-3 6-6 6s-4-3-4-6 3-5 5-4 5 0 5 4z" fill="#e0606a" stroke="#b9444f"/>');
+IC.mg=cup('<path d="M14 22h20l-2 20H16z" fill="#f8c25a"/><path d="M16 33c5-5 11 3 16-2" stroke="#f59a3a" stroke-width="3" fill="none"/>','<path d="M17 12c0-6 14-6 14 0z" fill="#fffdf8" stroke="#e5d9c4"/>');
+const ico=(id,s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48"><g filter="url(#wc2)">${IC[id]}</g></svg>`;
+function bearSVG(o={}){const f=o.fur||'#a8764a',e='#e8cfa8';
+return `<svg viewBox="0 0 100 120"><g filter="url(#wc2)"><circle cx="24" cy="22" r="11" fill="${f}"/><circle cx="76" cy="22" r="11" fill="${f}"/><circle cx="24" cy="22" r="5" fill="${e}"/><circle cx="76" cy="22" r="5" fill="${e}"/>
+<ellipse cx="50" cy="94" rx="31" ry="30" fill="${f}"/>${o.shawl?'<path d="M20 80Q50 66 80 80L74 104Q50 92 26 104z" fill="#e8a9a0"/>':`<path d="M30 76h40l3 44H27z" fill="${o.apron||'#6f8f7d'}"/><path d="M30 76L36 62M70 76L64 62" stroke="${o.apron||'#6f8f7d'}" stroke-width="4"/>`}
+<circle cx="50" cy="42" r="30" fill="${f}"/><ellipse cx="50" cy="52" rx="14" ry="10.5" fill="#ecd5b0"/><ellipse cx="50" cy="47" rx="5" ry="3.6" fill="#4a3322"/><path d="M44 55q6 6 12 0" stroke="#4a3322" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="38" cy="37" r="3.3" fill="#4a3322"/><circle cx="62" cy="37" r="3.3" fill="#4a3322"/><circle cx="39" cy="36" r="1" fill="#fff"/><circle cx="63" cy="36" r="1" fill="#fff"/><circle cx="29" cy="48" r="5" fill="#f2b5a5" opacity=".55"/><circle cx="71" cy="48" r="5" fill="#f2b5a5" opacity=".55"/>
+${o.glasses?'<circle cx="38" cy="37" r="8" fill="none" stroke="#6b5a4a" stroke-width="1.5"/><circle cx="62" cy="37" r="8" fill="none" stroke="#6b5a4a" stroke-width="1.5"/><path d="M46 37h8" stroke="#6b5a4a" stroke-width="1.5"/>':''}
+<circle cx="22" cy="98" r="7" fill="${f}"/>${o.wave?`<circle cx="84" cy="62" r="7" fill="${f}"/><path d="M76 84L82 66" stroke="${f}" stroke-width="9" stroke-linecap="round"/>`:`<circle cx="78" cy="98" r="7" fill="${f}"/>`}</g></svg>`}
+function animalSVG(t){const C={mouse:['#c3b8cf','#f0c4cc','#a9c7d6'],cat:['#e9aa6e','#f4c2b4','#d98f8f'],fox:['#d98450','#fffdf8','#8fb28a']}[t];let ears,extra='';
+if(t==='mouse')ears=`<circle cx="15" cy="16" r="11" fill="${C[0]}"/><circle cx="55" cy="16" r="11" fill="${C[0]}"/><circle cx="15" cy="16" r="6" fill="${C[1]}"/><circle cx="55" cy="16" r="6" fill="${C[1]}"/>`;
+else ears=`<path d="M12 28L14 6L30 20z" fill="${C[0]}"/><path d="M58 28L56 6L40 20z" fill="${C[0]}"/><path d="M16 22L16 12L24 19z" fill="${C[1]}"/><path d="M54 22L54 12L46 19z" fill="${C[1]}"/>`;
+if(t==='fox')extra=`<path d="M12 44Q35 66 58 44Q50 56 35 56Q20 56 12 44z" fill="#fffdf8"/><path d="M12 28L14 6L20 14z M58 28L56 6L50 14z" fill="#8a4a2a" opacity=".5"/>`;
+if(t==='cat')extra='<path d="M30 14v8M35 13v9M40 14v8" stroke="#c4824a" stroke-width="2"/>';
+return `<svg viewBox="0 0 70 92"><g filter="url(#wc2)"><ellipse cx="35" cy="70" rx="17" ry="19" fill="${C[2]}"/><rect x="22" y="84" width="9" height="7" rx="3" fill="${C[0]}"/><rect x="39" y="84" width="9" height="7" rx="3" fill="${C[0]}"/>${ears}<circle cx="35" cy="36" r="23" fill="${C[0]}"/>${extra}<circle cx="27" cy="34" r="2.8" fill="#4a3322"/><circle cx="43" cy="34" r="2.8" fill="#4a3322"/><ellipse cx="35" cy="42" rx="3.5" ry="2.5" fill="${t==='mouse'?'#e58f9c':'#4a3322'}"/><path d="M30 47q5 4 10 0" stroke="#4a3322" stroke-width="1.6" fill="none"/><circle cx="21" cy="42" r="4" fill="#f2b5a5" opacity=".5"/><circle cx="49" cy="42" r="4" fill="#f2b5a5" opacity=".5"/><path d="M8 40h9M9 46h8M62 40h-9M61 46h-8" stroke="#8a7664" stroke-width="1" opacity="${t==='fox'?0:.7}"/></g></svg>`}
+const tree=(x,y,s=1)=>`<rect x="${x-5*s}" y="${y}" width="${10*s}" height="${70*s}" fill="#9a7a55"/><circle cx="${x}" cy="${y-6*s}" r="${40*s}" fill="#8fb27f" opacity=".95"/><circle cx="${x-22*s}" cy="${y+8*s}" r="${28*s}" fill="#a7c690" opacity=".9"/><circle cx="${x+24*s}" cy="${y+6*s}" r="${27*s}" fill="#7da36e" opacity=".85"/>`;
+const flowers=(x,y)=>[0,1,2,3,4].map(i=>{const px=x+i*13-26+(i%2)*5,py=y-(i%3)*7,c=['#f5c6c0','#fffdf8','#f7e08a','#e8b4cf','#fffdf8'][i];return `<path d="M${px} ${py}v14" stroke="#7da36e" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="${c}"/><circle cx="${px}" cy="${py}" r="1.8" fill="#e8a94a"/>`}).join('');
+function bgSvg(o){const sk={sun:['#fde7c0','#fbf5e9'],cloud:['#d9e2df','#f2efe4'],rain:['#bccbd0','#e4e6df']}[o.w||'sun'];
+let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient></defs><rect width="640" height="400" fill="url(#sk)"/><g filter="url(#wc)">`;
+if((o.w||'sun')==='sun')s+='<circle cx="570" cy="58" r="56" fill="#fbdc8a" opacity=".3"/><circle cx="570" cy="58" r="32" fill="#fbdc8a" opacity=".9"/>';
+else{const c=o.w==='rain'?'#a9b9c0':'#ffffff';s+=`<g fill="${c}" opacity=".85"><ellipse cx="500" cy="56" rx="48" ry="17"/><ellipse cx="535" cy="44" rx="34" ry="17"/><ellipse cx="130" cy="38" rx="44" ry="15"/><ellipse cx="160" cy="30" rx="30" ry="14"/></g>`}
+s+='<path d="M-20 250Q100 170 240 235T520 215T700 240V420H-20Z" fill="#cfe0b5"/><path d="M-20 272Q160 218 330 264T700 256V420H-20Z" fill="#c3d8a5"/><rect x="-10" y="292" width="660" height="120" fill="#d7e4b8"/>';
+s+=tree(36,150,.9)+tree(596,140,1)+tree(620,205,.6);
+s+='<path d="M-10 342Q200 322 420 337T660 330V410H-10Z" fill="#ecdfc3"/>';
+if(o.house){s+='<rect x="150" y="192" width="200" height="112" fill="#f7edd8" stroke="#b49a78" stroke-width="2"/><polygon points="132,196 250,118 368,196" fill="#c98d78" stroke="#a26d5a" stroke-width="2"/><rect x="316" y="128" width="22" height="46" fill="#b27a65"/><rect x="228" y="236" width="40" height="68" rx="8" fill="#9a7a55"/><rect x="170" y="218" width="42" height="36" rx="5" fill="#cfe3ea" stroke="#b49a78" stroke-width="2"/><rect x="290" y="218" width="42" height="36" rx="5" fill="#cfe3ea" stroke="#b49a78" stroke-width="2"/>'+flowers(190,290)+flowers(310,290)}
+if(o.cart){s+='<rect x="200" y="238" width="200" height="62" rx="6" fill="#c9a77c" stroke="#9a7a55" stroke-width="2"/><circle cx="232" cy="304" r="24" fill="#a47e57" stroke="#7f5f3f" stroke-width="3"/><circle cx="368" cy="304" r="24" fill="#a47e57" stroke="#7f5f3f" stroke-width="3"/><rect x="204" y="150" width="6" height="90" fill="#9a7a55"/><rect x="390" y="150" width="6" height="90" fill="#9a7a55"/>'+Array.from({length:8},(_,i)=>`<polygon points="${196+i*26},150 ${222+i*26},150 ${222+i*26},186 ${196+i*26},186" fill="${i%2?'#fbf3e4':'#f0bfb4'}"/>`).join('')+'<text x="300" y="276" text-anchor="middle" font-size="16" fill="#7f5f3f" font-family="Noto Sans TC">舊小推車</text>'+flowers(150,312)}
+if(o.stall){
+ if(o.ups&&o.ups.fridge)s+='<rect x="12" y="232" width="52" height="96" rx="6" fill="#e9f0f2" stroke="#8fb0b8" stroke-width="2"/><path d="M12 266h52" stroke="#8fb0b8" stroke-width="2"/><rect x="54" y="244" width="4" height="16" rx="2" fill="#8fb0b8"/><rect x="54" y="276" width="4" height="22" rx="2" fill="#8fb0b8"/><text x="36" y="256" text-anchor="middle" font-size="14">❄️</text>';
+ s+='<rect x="86" y="150" width="300" height="152" fill="#cfdcb8" stroke="#9a7a55" stroke-width="2"/>'+Array.from({length:9},(_,i)=>`<path d="M${86+i*33} 150v152" stroke="#b9c9a0" stroke-width="2"/>`).join('')+'<rect x="78" y="96" width="10" height="214" fill="#9a7a55"/><rect x="384" y="96" width="10" height="214" fill="#9a7a55"/>';
+ s+='<rect x="108" y="208" width="132" height="7" fill="#9a7a55"/><rect x="118" y="182" width="22" height="26" rx="4" fill="#e9efe0" stroke="#b49a78"/><rect x="148" y="188" width="18" height="20" rx="4" fill="#f3e0c4" stroke="#b49a78"/><rect x="176" y="186" width="26" height="22" rx="4" fill="#dfeadd" stroke="#b49a78"/><path d="M214 208c0-14 6-20 12-24 6 4 12 10 12 24z" fill="#8fb27f"/>';
+ s+='<rect x="318" y="166" width="54" height="72" rx="4" fill="#4f5f55" stroke="#9a7a55" stroke-width="3"/><text x="345" y="190" text-anchor="middle" font-size="14" fill="#f3ead6" font-family="Noto Sans TC">菜單</text><path d="M330 220c4-14 8-18 15-24 4 8 8 14 0 24z" fill="none" stroke="#f3ead6" stroke-width="1.5"/>';
+ for(let i=0;i<10;i++){const a=95+i*25,b=a+25,c=70+i*33,d=c+33,f=i%2?'#fbf3e4':'#f0bfb4';s+=`<polygon points="${a},96 ${b},96 ${d},150 ${c},150" fill="${f}"/><circle cx="${c+16.5}" cy="150" r="16.5" fill="${f}"/>`}
+ s+='<ellipse cx="235" cy="78" rx="56" ry="21" fill="#fffdf8" stroke="#b49a78" stroke-width="2"/><text x="235" y="85" text-anchor="middle" font-size="19" font-weight="700" fill="#8a5a3c" font-family="Noto Serif TC">小熊飲料</text>';
+ s+='<path d="M96 170Q235 196 374 170" stroke="#9a7a55" stroke-width="1.5" fill="none"/>'+[0,1,2,3,4,5,6,7,8].map(i=>{const x=110+i*30,y=176+Math.sin(i/8*Math.PI)*10;return `<polygon points="${x},${y-2} ${x+16},${y-1} ${x+8},${y+16}" fill="${['#f5c6c0','#f7e08a','#bcd9b0','#b9d3e6','#e8b4cf'][i%5]}"/>`}).join('');
+ if(o.ups&&o.ups.sign)s+='<path d="M60 52Q235 20 410 52" stroke="#9a7a55" stroke-width="1.5" fill="none"/>'+Array.from({length:13},(_,i)=>{const x=64+i*27,y=48-Math.sin(i/12*Math.PI)*24;return `<polygon points="${x},${y} ${x+14},${y} ${x+7},${y+17}" fill="${['#f08a7a','#f7d36a','#8fc29a','#8db9e0','#d89cc8'][i%5]}"/>`}).join('');
+}
+s+=flowers(30,350)+flowers(460,360)+flowers(560,330)+'</g>';return s}
+function fgSvg(o){let s='<g filter="url(#wc)"><rect x="70" y="256" width="352" height="14" rx="4" fill="#dcc196" stroke="#9a7a55" stroke-width="2"/><rect x="76" y="268" width="340" height="60" fill="#c9a77c" stroke="#9a7a55" stroke-width="2"/>'+Array.from({length:10},(_,i)=>`<path d="M${110+i*34} 270v56" stroke="#b08f63" stroke-width="2"/>`).join('')+'</g>';
+const ks=Object.keys(DR).filter(k=>DR[k].lv<=(o.level||1));ks.forEach((k,i)=>{s+=`<g transform="translate(${(o.ups&&o.ups.press?216:150)+i*52},212) scale(1.05)" filter="url(#wc2)">${IC[k]}</g>`});
+if(o.ups&&o.ups.press)s+='<g filter="url(#wc2)"><rect x="100" y="222" width="42" height="36" rx="6" fill="#b8c9d6" stroke="#7d93a3" stroke-width="2"/><rect x="108" y="212" width="26" height="12" rx="3" fill="#7d93a3"/><circle cx="121" cy="242" r="7" fill="#f3ead6" stroke="#7d93a3"/></g>';
+return s}
+function setWx(w){$('wx').className=w==='rain'?'rain':'';$('wx').style.opacity=w==='rain'?'.55':'1'}
+function scene(o){$('bg').innerHTML=bgSvg(o);$('fg').innerHTML=o.stall?fgSvg(o):'';setWx(o.w||'sun')}
+const spr=(h,x,y,w,c)=>`<div class="spr ${c||''}" style="left:${x}%;top:${y}%;width:${w}%">${h}</div>`;
+const BEAR=()=>spr(bearSVG(),33,76,18,'bob');
+function gameScene(){const w=SIM&&SIM.wx?SIM.wx:S.w;scene({w,stall:1,ups:S.up,level:S.level});if(!SIM)$('spr').innerHTML=BEAR()}
+/* ---------- hud ---------- */
+function hud(){const g=S.phase!=='story'&&S.phase!=='dream'&&S.phase!=='how';$('main').classList.toggle('solo',!g);$('hudbar').style.display=g?'flex':'none';
+$('daypill').textContent=g?'第 '+S.day+' 天':'小熊鎮 v0.3';$('coins').textContent=S.coins;$('bank').textContent=S.bank;$('bankbar').style.width=Math.min(100,S.bank/GOAL*100)+'%';
+const D=DREAMS.find(d=>d.id===S.dream);$('dname').textContent=D?D.e+' 夢想：'+D.n:'夢想基金';
+$('lvtxt').textContent='⭐ 店鋪等級 Lv'+S.level;const a=LVC[S.level],b=LVC[S.level+1];$('lvbar').style.width=(b?Math.min(100,(S.cups-a)/(b-a)*100):100)+'%';
+const un={2:'珍珠、鮮奶、珍珠奶茶',3:'草莓、草莓牛奶',4:'芒果、芒果冰沙'}[S.level+1];$('lvnext').textContent=b?`再賣 ${Math.max(0,b-S.cups)} 杯升級，解鎖：${un}`:'已經是最高等級！';
+const p=SIM?Math.min(1,SIM.p):(S.phase==='ledger'||S.phase==='evening'?1:0),m=540+p*540;$('hclock').textContent=(SIM?'☀️ 營業中 ':p>=1?'🌇 收攤 ':'🌅 準備中 ')+Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');
+$('hwx').textContent=({sun:'☀️ 晴天',cloud:'⛅ 多雲',rain:'🌧️ 下雨'})[SIM&&SIM.wx?SIM.wx:S.w];$('tint').style.opacity=SIM?Math.max(0,(SIM.p-.55))*.5:(S.phase==='ledger'||S.phase==='evening'?.22:0)}
+const steps=n=>'<div class="steps">'+['① 進貨','② 菜單定價','③ 營業','④ 帳本','⑤ 晚上'].map((t,i)=>`<span class="${i+1===n?'on':''}">${t}</span>`).join('')+'</div>';
+const say=t=>`<div class="say"><span class="face">🐻</span><div>${t}</div></div>`;
+/* ---------- render ---------- */
+function go(ph){S.phase=ph;if(ph!=='open')save();render();$('stage').scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){const P=$('panel');hud();({story:rStory,dream:rDream,how:rHow,market:rMarket,menu:rMenu,open:rOpen,ledger:rLedger,evening:rEvening,end:rEnd})[S.phase](P)}
+const STORY=[
+ {t:'在森林旁邊，有一個安靜的小熊鎮。鎮上住著一隻很愛做夢的小熊。',sc:()=>{scene({w:'sun',house:1});$('spr').innerHTML=spr(bearSVG({wave:1}),50,88,17,'bob')}},
+ {t:'有一天，熊奶奶推來一輛舊小推車，還給了小熊 40 枚金幣：「用它們開一間飲料店吧！」',sc:()=>{scene({w:'sun',cart:1});$('spr').innerHTML=spr(bearSVG({fur:'#cdb594',shawl:1,glasses:1}),30,88,17,'bob')+spr(bearSVG(),68,88,17,'bob')+spr('<div class="bub" style="display:block;left:20%">給你小推車和 40 枚金幣！</div>',30,60,1)}},
+ {t:'可是開店沒那麼簡單：材料要花錢、放太久會壞掉，還可能遇到下雨、冰箱壞掉這些突然的事……',sc:()=>{scene({w:'rain',stall:1,ups:{},level:1});$('spr').innerHTML=BEAR()+['🧊 壞掉了！|60|52','🍋 發霉了…|78|40','💸 錢不夠|86|62'].map(a=>{const [t,x,y]=a.split('|');return spr(`<div class="bub" style="display:block;position:static;transform:none;margin:0;white-space:nowrap">${t}</div>`,+x,+y,1)}).join('')}},
+ {t:'小熊要靠聰明的決定，賺錢、存錢，把大大的夢想一點一點變成真的。你就是小熊店長！',sc:()=>{scene({w:'sun',stall:1,ups:{},level:1});$('spr').innerHTML=BEAR()+spr(animalSVG('cat'),72,93,10)+spr(animalSVG('mouse'),82,93,10)+spr(animalSVG('fox'),92,93,10)}}];
+function rStory(P){const p=STORY[S.pg];p.sc();$('tint').style.opacity=0;
+P.innerHTML=`<div class="dots">${STORY.map((_,i)=>`<i class="${i===S.pg?'on':''}"></i>`).join('')}</div><p class="story">${p.t}</p><button ${S.pg?'':'disabled'} onclick="S.pg--;render()">◀ 上一頁</button> <button class="pri" onclick="${S.pg<STORY.length-1?'S.pg++;render()':"go('dream')"}">${S.pg<STORY.length-1?'下一頁 ▶':'開始吧！'}</button> <button class="sm" style="float:right" onclick="go('dream')">跳過故事</button>`}
+function rDream(P){scene({w:'sun',stall:1,ups:{},level:1});$('spr').innerHTML=BEAR();
+P.innerHTML=`<h2>小熊的夢想是什麼？</h2><p>選一個夢想。把錢存進<b>小銀行</b>，存滿 <b>${GOAL} 枚</b>，夢想就會實現！</p><div class="choose">${DREAMS.map(d=>`<button onclick="S.dream='${d.id}';go('how')"><b>${d.e}</b>${d.n}<br><small>${d.d}</small></button>`).join('')}</div>`}
+function rHow(P){scene({w:'sun',stall:1,ups:{},level:1});$('spr').innerHTML=BEAR();
+P.innerHTML=`<h2>小店長，怎麼玩？</h2>${howHTML()}<button class="pri" onclick="startGame()">開張囉！</button>`}
+function startGame(){S.day=0;nextDay(true)}
+/* --- market --- */
+function rMarket(P){gameScene();const l=unlocked().length;const wx={sun:'☀️ 晴天',cloud:'⛅ 多雲',rain:'🌧️ 下雨'}[S.w];
+const exp=S.day===1?'第一天有點特別，我先幫你算好了。':'';
+P.innerHTML=steps(1)+`<h2>🧺 ${S.day===1?'第一步：進貨':'早安！先看天氣，再進貨'}</h2>`+say(S.day===1?'做飲料要先買材料。<b>檸檬紅茶</b>要用「紅茶＋檸檬＋冰塊」，每樣都要有！不是每位客人都會買，想想要買幾份。':'看看天氣預報，猜猜客人多不多，再決定進多少貨。'+(S.msg?'<br>'+S.msg:''))+
+`<div class="wxbox"><span style="font-size:30px">${wx.split(' ')[0]}</span><div><b>今天是${wx.split(' ')[1]}</b><br><small>預計約 <b>${S.exp}</b> 位客人（可能多或少 3 位）· 你最多服務 ${cap()} 位</small></div></div>`+(S.news?`<div class="news">${S.news.t}</div>`:'')+
+`<div class="grid">${Object.keys(ING).filter(k=>ING[k].lv<=S.level).map(k=>{const p=pr(k),b=ING[k].c,tg=p>b?'<span class="up"> ↑漲價</span>':p<b?'<span class="down"> ↓特價</span>':'',old=S.stock[k].filter(u=>u.a+1>=life(k)&&u.a>0).length;
+return `<div class="it">${ico(k,50)}<div><div class="nm">${ING[k].n} $${p}${tg}</div><small>庫存 ${tot(k)} 份 · 可放 ${life(k)} 天</small>${old?`<br><small class="warn">有 ${old} 份今晚會壞</small>`:''}<div class="btns"><button class="sm" ${S.stock[k].some(u=>u.t)?'':'disabled'} onclick="unbuy('${k}')">−</button><button class="sm" ${S.coins<p?'disabled':''} onclick="buy('${k}',1)">＋1</button><button class="sm" ${S.coins<p?'disabled':''} onclick="buy('${k}',5)">＋5</button></div></div></div>`}).join('')}</div>`+
+`<h3 style="margin-top:14px">現在可以做幾杯？</h3><div class="stat">${unlocked().map(k=>`<span>${ico(k,22)} ${DR[k].n}：<b>${cnt(k)}</b> 杯（成本 $${dcost(k)}）</span>`).join('')}</div>`+
+`<button class="pri" onclick="go('menu')">下一步：決定菜單和價格 ▶</button>`;learn('predict');if(S.news&&S.news.k!=='none')learn('market')}
+function buy(k,n){for(let i=0;i<n;i++){const p=pr(k);if(S.coins<p)break;S.coins-=p;S.L.buy+=p;S.stock[k].push({a:0,c:p,t:1})}learn('cost');render()}
+function unbuy(k){const a=S.stock[k];for(let i=a.length-1;i>=0;i--)if(a[i].t){S.coins+=a[i].c;S.L.buy-=a[i].c;a.splice(i,1);break}render()}
+/* --- menu --- */
+const ref=k=>[Math.round(DR[k].ref*.8),Math.round(DR[k].ref*1.3)];
+function rMenu(P){gameScene();
+P.innerHTML=steps(2)+'<h2>🏷️ 決定賣什麼、賣多少錢</h2>'+say(S.day===1?'賣越貴，每杯賺越多，但客人可能嫌貴；賣太便宜又賺不到。鎮上的客人心裡大概有個價格，你猜猜看！':'材料不夠做的飲料，客人點了也買不到。想想哪些飲料要上架。')+
+unlocked().map(k=>{const p=S.price[k],r=ref(k),n=cnt(k);return `<div class="drow">${ico(k,50)}<div class="info"><b>${DR[k].n}</b><br><small>成本 $${dcost(k)} · 可做 <b>${n}</b> 杯 · 客人大多覺得 $${r[0]}～$${r[1]} 合理</small><br><label><input type="checkbox" ${S.menu[k]?'checked':''} ${n?'':'disabled'} onchange="S.menu['${k}']=this.checked;render()"> 今天要賣</label></div><div class="step"><button class="sm" onclick="pp('${k}',-1)">−</button><b>$${p}</b><button class="sm" onclick="pp('${k}',1)">＋</button></div><div style="min-width:86px;text-align:right"><small>每杯賺</small><br><b class="${p-dcost(k)>=0?'down':'up'}">${p-dcost(k)>=0?'＋':'－'}$${Math.abs(p-dcost(k))}</b></div></div>`}).join('')+
+`<div style="margin-top:14px"><button onclick="go('market')">◀ 回去進貨</button> <button class="pri" onclick="startOpen()">☀️ 開始營業！</button></div>`}
+function pp(k,d){S.price[k]=Math.max(1,Math.min(40,S.price[k]+d));learn('price');render()}
+function startOpen(){const m=unlocked().filter(k=>S.menu[k]&&can(k));if(!m.length){toast('還沒有可以賣的飲料！先回去進貨，或勾選今天要賣的飲料。');return}
+unlocked().forEach(k=>{if(S.menu[k]&&!can(k))S.menu[k]=false});S0=JSON.stringify(S);Object.values(S.stock).forEach(a=>a.forEach(u=>delete u.t));
+const N=Math.max(4,S.exp+ri(-3,3)),arr=[];for(let i=0;i<N;i++){const r=Math.random(),t=r<.35?'mouse':r<.8?'cat':'fox';arr.push({t:rnd(.02,.93),ty:t,f:t==='mouse'?rnd(.7,1):t==='cat'?rnd(.85,1.25):rnd(1,1.5)})}arr.sort((a,b)=>a.t-b.t);
+SIM={t:0,p:0,arr,i:0,spr:[],q:[],speed:1,paused:false,evi:0,evPause:false,wx:S.w};S.phase='open';gameScene();$('spr').innerHTML=BEAR();render()}
+/* --- open --- */
+function rOpen(P){P.innerHTML=steps(3)+'<h2>🧋 營業中</h2>'+say('看看客人怎麼說：有的買、有的嫌貴、有的沒買到。這些都是學習的線索！')+`<div class="bar"><i id="pbar"></i></div><div class="stat"><span>🧋 賣出 <b id="ssold">0</b> 杯</span><span>🪙 收入 $<b id="srev">0</b></span><span>💸 嫌貴 <b id="srej">0</b></span><span>😢 沒貨 <b id="smiss">0</b></span><span>⏳ 排太久 <b id="squeue">0</b></span></div><button id="bp" onclick="SIM.paused=!SIM.paused;this.textContent=SIM.paused?'▶ 繼續':'⏸ 暫停'">⏸ 暫停</button> <button class="sm" onclick="SIM.speed=1">1×</button><button class="sm" onclick="SIM.speed=2">2×</button><button class="sm" onclick="SIM.speed=4">4×</button>`;live()}
+function live(){const L=S.L;if(!$('ssold'))return;$('ssold').textContent=Object.values(L.sold).reduce((a,b)=>a+b,0);$('srev').textContent=L.rev;$('srej').textContent=L.rej;$('smiss').textContent=L.miss;$('squeue').textContent=L.queue;$('pbar').style.width=Math.min(100,SIM.p*100)+'%'}
+function serve(c){const L=S.L,menu=unlocked().filter(k=>S.menu[k]);if(L.served>=cap()){L.queue++;return'⏳ 排太久，走了'}
+let k=pick(menu);if(c.ty==='fox'){const nw=menu[menu.length-1];if(nw&&Math.random()<.6)k=nw}
+if(!can(k)){const alt=menu.filter(can);if(alt.length&&Math.random()<.5)k=pick(alt);else{L.miss++;return'😢 賣完了'}}
+const p=Math.max(1,S.price[k]-S.disc);if(p>DR[k].ref*c.f*S.m){L.rej++;return'💸 太貴了'}
+const cost=make(k);S.coins+=p;L.rev+=p;L.cogs+=cost;L.sold[k]=(L.sold[k]||0)+1;L.served++;S.cups++;return '🧋 '+DR[k].n+' ＋$'+p}
+function spawn(c){const el=document.createElement('div');el.className='spr';el.style.cssText='top:93%;width:10%;left:108%';el.innerHTML='<div class="bub" style="display:none"></div><div class="fl">'+animalSVG(c.ty)+'</div>';$('spr').appendChild(el);const s={el,x:108,c,st:'w',done:0,tm:0};SIM.spr.push(s);SIM.q.push(s)}
+function step(dt){const D=SIM;D.t+=dt;D.p=D.t/DAYLEN;
+if(D.evi<S.evs.length&&D.p>=EVT[D.evi]){D.evPause=true;showEv(S.evs[D.evi]);return}
+while(D.i<D.arr.length&&D.arr[D.i].t<=D.p)spawn(D.arr[D.i++]);
+for(const s of D.spr.slice()){if(s.st==='w'){const idx=D.q.indexOf(s),tg=Math.min(97,70+9*idx);s.x=Math.max(tg,s.x-22*dt);
+ if(idx===0&&s.x<=70.01&&!s.done){s.done=1;const b=s.el.querySelector('.bub');b.textContent=serve(s.c);b.style.display='block';s.tm=1.5;live()}
+ if(s.done){s.tm-=dt;if(s.tm<=0){s.st='o';D.q.splice(D.q.indexOf(s),1);s.el.querySelector('.fl').style.transform='scaleX(-1)';s.el.querySelector('.bub').style.display='none'}}}
+ else{s.x+=26*dt;if(s.x>110){s.el.remove();D.spr.splice(D.spr.indexOf(s),1)}}
+ s.el.style.left=s.x+'%'}
+hud();live();if(D.p>=1&&D.i>=D.arr.length&&!D.spr.length)endDay()}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(SIM&&!SIM.paused&&!SIM.evPause)step(dt*SIM.speed);requestAnimationFrame(frame)}
+/* --- events --- */
+function pickEv(id){if(id==='fridge'&&!allStock())return'vendor';return id}
+function showEv(id){id=pickEv(id);const C=[];let t='',b='';
+const done=r=>{modal(`<h2>${t}</h2><p>${r}</p><button class="pri" onclick="evEnd()">繼續營業</button>`);$('modal').hidden=false;hud()};
+if(id==='fridge'){t='🧊 糟糕，冰箱壞了！';b='飲料材料開始變溫。現在修理要 <b>$15</b>；不修的話，今天會有一半的材料壞掉。'+(S.coins<15?'<br><small class="warn">錢包裡的錢不夠修了……</small>':'');learn('emerg');
+ C.push(['修理（$15）',()=>{S.coins-=15;S.L.other+=15;done('修好了！花了 $15。手邊有留一點錢，真好用。')},S.coins<15],['先撐著',()=>{let n=Math.floor(allStock()/2),w=0;while(n--){const ks=Object.keys(ING).filter(k=>tot(k));const k=pick(ks);w+=S.stock[k].splice(ri(0,tot(k)-1),1)[0].c}S.L.waste+=w;done(`有一半的材料壞掉了，損失 $${w}。`)}])}
+else if(id==='order'){const k=pick(unlocked()),pp2=DR[k].ref+1,ok=cnt(k)>=6;t='🚌 遠足大訂單！';b=`小學的同學們要去遠足，想<b>一次訂 6 杯${DR[k].n}</b>，每杯 $${pp2}，現在就要！`+(ok?'':'<br><small class="warn">你的材料不夠做 6 杯……</small>');learn('miss');
+ C.push(['接下訂單',()=>{let c=0;for(let i=0;i<6;i++)c+=make(k);const r=6*pp2;S.coins+=r;S.L.rev+=r;S.L.cogs+=c;S.L.sold[k]=(S.L.sold[k]||0)+6;S.cups+=6;done(`太棒了！收到 $${r}。因為有先準備好材料，才接得到這筆大生意。`)},!ok],['婉拒',()=>done(ok?'你其實有材料，可以賺到這筆錢喔！下次可以考慮接下。':'沒材料就接不了單。下次多準備一些存貨，就能抓住這種機會！')])}
+else if(id==='vendor'){t='🛍️ 路邊小販';b='小販在賣「限量森林貼紙組」，好可愛！一組 <b>$14</b>。<br><small>先想一想：這是「需要」，還是「想要」？</small>';learn('want');
+ C.push(['買下來（$14）',()=>{S.coins-=14;S.L.want+=14;done(S.coins<20?'買了好開心！不過錢包變少了。買想要的東西之前，先確定「需要」的錢夠不夠。':'開心！因為店裡需要的錢都顧好了，偶爾買想要的東西也沒問題。')},S.coins<14],['不買',()=>done('把錢留下來，可以存進夢想基金，也很棒。')])}
+else if(id==='rain'){t='🌧️ 突然下大雨！';b='天氣預報沒說會下雨，路上的客人變少了。要不要打雨天特價？';learn('predict');const rm=Math.floor((SIM.arr.length-SIM.i)*.4);SIM.arr.splice(SIM.i+ri(0,2),rm);SIM.wx='rain';gameScene();
+ C.push(['降價 $2 促銷',()=>{S.disc+=2;done('客人看到特價比較願意買，但每杯賺比較少。')}],['維持原價',()=>done('每杯賺得多，但客人可能更不想出門買。')])}
+else{t='🏪 對面開了新店！';b='對面新開了一家便宜的飲料店，客人開始比價（比較不願意買貴的）。你要怎麼辦？';learn('compete');S.m=.85;
+ C.push(['降價 $2',()=>{S.disc+=2;done('價格降了，客人比較願意買，但每杯少賺 $2。')}],['送小貼紙（$6）',()=>{S.coins-=6;S.L.other+=6;S.m=1;done('客人喜歡小貼紙，願意付原價。花了 $6。')},S.coins<6],['維持原價',()=>done('維持原價，會有比較多客人覺得貴。')])}
+evc=C.map(c=>c[1]);modal(`<h2>${t}</h2><p>${b}</p>`+C.map((c,i)=>`<button ${c[2]?'disabled':''} class="${i?'':'pri'}" onclick="evc[${i}]()">${c[0]}</button>`).join(''))}
+function evEnd(){closeM();SIM.evi++;SIM.evPause=false}
+/* --- end of day --- */
+function endDay(){const L=S.L;SIM=null;
+for(const k in ING){const keep=[];for(const u of S.stock[k]){if(u.a+1>=life(k))L.waste+=u.c;else{u.a++;keep.push(u)}}S.stock[k]=keep}
+L.fee=S.day>=FEE_FROM?FEE:0;S.coins=Math.max(0,S.coins-L.fee);L.profit=L.rev-L.cogs-L.waste-L.fee-L.other;
+const nl=lvOf(S.cups);if(nl>S.level){L.lvUp=nl;S.level=nl;unlocked().forEach(k=>{if(DR[k].lv===nl)S.menu[k]=true})}
+learn('profit');if(L.waste)learn('waste');if(L.miss)learn('miss');if(L.fee)learn('fixed');gameScene();go('ledger')}
+function tipFor(L){if(L.waste>=6)return`有 $${L.waste} 的材料壞掉了。進貨的時候，要想想每樣材料能放幾天。`;if(L.miss>=3)return`有 ${L.miss} 位客人因為賣完了而買不到。明天多準備一點，或看看哪種飲料特別受歡迎。`;if(L.queue>=2)return`有 ${L.queue} 位客人排太久走掉了。想想看，升級「快速封口機」能不能幫上忙？`;if(L.rej>=4)return`有 ${L.rej} 位客人覺得太貴。試試把價格調低一點點？`;if(L.profit>0&&!L.rej&&!L.miss)return'客人都很滿意，也沒缺貨！可以試試把價格調高 $1，看看會怎樣。';return L.profit>=0?'今天有賺到！想想看，明天要多進一點，還是少進一點？':'今天有點虧，沒關係。看看是進貨太多、缺貨，還是定價太低？'}
+function rLedger(P){const L=S.L,pf=L.profit,row=(a,b,c)=>`<div class="row"><span>${a}</span><b${c?` class="${c}"`:''}>${b}</b></div>`;
+const sold=Object.keys(L.sold).map(k=>`${DR[k].n}×${L.sold[k]}`).join('、')||'沒有賣出';
+P.innerHTML=steps(4)+`<h2>📒 第 ${S.day} 天的小帳本</h2>`+row('賣飲料的收入','＋$'+L.rev)+`<small>賣出：${sold}</small>`+row('賣出去的材料成本','－$'+L.cogs)+row('壞掉的材料（浪費）','－$'+L.waste,L.waste?'up':'')+(L.fee?row('攤位費（固定成本）','－$'+L.fee):'')+(L.other?row('修理／送禮等花費','－$'+L.other):'')+
+`<div class="row tot"><span>今天的利潤</span><b class="${pf>=0?'down':'up'}">${pf>=0?'＋':'－'}$${Math.abs(pf)}</b></div>`+(L.want?`<small>另外你買了貼紙 $${L.want}。這是想要的花費，不算店的成本，但錢包變少了。</small>`:'')+
+`<div class="stat"><span>🧋 賣出 ${L.served} 杯</span><span>💸 嫌貴沒買 ${L.rej} 位</span><span>😢 缺貨錯過 ${L.miss} 位</span><span>⏳ 排太久 ${L.queue} 位</span></div>`+say(tipFor(L))+
+(L.lvUp?`<div class="news">🎉 <b>店鋪升到 Lv${L.lvUp}！</b>新材料解鎖：${Object.keys(ING).filter(k=>ING[k].lv===L.lvUp).map(k=>ING[k].n).join('、')}；新飲料：${Object.keys(DR).filter(k=>DR[k].lv===L.lvUp).map(k=>DR[k].n).join('、')}</div>`:'')+`<button class="pri" onclick="go('evening')">下一步：晚上的小銀行 ▶</button>`}
+/* --- evening --- */
+function rEvening(P){gameScene();const it=Math.floor(S.bank*RATE);
+P.innerHTML=steps(5)+'<h2>🌙 晚上：存錢與升級</h2>'+say('錢包裡的錢明天還要拿來進貨，也要留一點預備金。其他的錢可以存起來，或花在升級店面。')+
+`<div class="card" style="background:var(--peach)"><h3>🐷 小銀行</h3><div class="row"><span>錢包</span><b>🪙 ${S.coins}</b></div><div class="row"><span>夢想基金</span><b>${S.bank} / ${GOAL}</b></div><small>存著的錢，明天早上會多 ${it} 枚利息（5%）。</small><div>${[10,30,50].map(n=>`<button class="sm" ${S.coins<n?'disabled':''} onclick="dep(${n})">存 ${n}</button>`).join('')}<button class="sm" ${S.bank<10?'disabled':''} onclick="wd(10)">領回 10</button></div></div>`+
+`<h3>🔧 升級店面（投資）</h3><small>現在花錢，以後可以賺得更多。要想想：多久才賺得回來？</small><div class="grid" style="margin-top:6px">${Object.keys(UPS).map(k=>{const u=UPS[k];return `<div class="it"><span style="font-size:34px">${u.e}</span><div><div class="nm">${u.n} $${u.p}</div><small>${u.d}</small><div class="btns">${S.up[k]?'<b class="down">已升級 ✓</b>':`<button class="sm" ${S.coins<u.p?'disabled':''} onclick="upg('${k}')">購買</button>`}</div></div></div>`}).join('')}</div>`+
+`<div style="margin-top:14px"><button class="pri" onclick="nextDay()">😴 結束這一天</button></div>`}
+function dep(n){if(S.coins<n)return;S.coins-=n;S.bank+=n;learn('save');if(S.bank>=GOAL){go('end');return}render()}
+function wd(n){if(S.bank<n)return;S.bank-=n;S.coins+=n;render()}
+function upg(k){const u=UPS[k];if(S.coins<u.p)return;S.coins-=u.p;S.up[k]=1;learn('invest');toast(u.e+' '+u.n+'升級完成！明天開始有效。');render()}
+/* --- next day --- */
+function nextDay(first){S.day++;S.msg='';const it=Math.floor(S.bank*RATE);if(it&&!first){S.bank+=it;learn('save');S.msg=`🌙 夜裡小銀行發了利息：＋${it} 枚！`}
+S.w=S.day===1?'sun':(r=>r<.45?'sun':r<.75?'cloud':'rain')(Math.random());
+const base=8+3*S.level,W={sun:1.25,cloud:1,rain:.6};S.exp=Math.round(base*W[S.w]*(S.up.sign?1.3:1));
+S.mk={};S.news={k:'none'};if(S.day>=3){const r=Math.random();if(r<.2){S.news={k:'ty',t:'🌀 颱風前，水果運不進來，檸檬、草莓、芒果變貴了！'};['lemon','straw','mango'].forEach(k=>S.mk[k]=1.5)}else if(r<.45){const k=pick(Object.keys(ING).filter(k=>ING[k].lv<=S.level&&k!=='tea'));S.mk[k]=.6;S.news={k:'sale',t:`🛒 批發市場特價：${ING[k].n} 打 6 折！但便宜的材料也會壞，要買多少呢？`}}else S.news=null}else S.news=null;
+S.disc=0;S.m=1;S.L=newL();S.evs=[];const seq=['fridge','order','vendor','rain','rival'];
+if(S.day>=2){S.evs.push(S.day<=6?seq[S.day-2]:(Math.random()<.2?'':pick(seq)));if(S.day>=8&&Math.random()<.4)S.evs.push(pick(seq));S.evs=S.evs.filter(Boolean);if(S.evs.length===2&&S.evs[0]===S.evs[1])S.evs.pop()}
+if(S.coins<4&&!allStock()){const g=S.helped?10:20;S.helped++;S.coins+=g;S.msg+=` 🐻‍❄️ 熊奶奶看到你的錢快用完了，借你 ${g} 枚。下次記得留一些預備金！`;learn('emerg')}
+go('market')}
+/* --- end --- */
+function rEnd(P){scene({w:'sun',stall:1,ups:S.up,level:S.level});const D=DREAMS.find(d=>d.id===S.dream)||DREAMS[0];$('spr').innerHTML=BEAR()+spr(animalSVG('cat'),72,93,10)+spr(animalSVG('mouse'),82,93,10)+spr(animalSVG('fox'),92,93,10)+spr(`<div class="bub" style="display:block;position:static;transform:none;font-size:20px">${D.e}</div>`,50,30,1);
+const cs=Object.keys(S.cards);P.innerHTML=`<h2>🎉 夢想基金存滿了！</h2><p class="story" style="font-size:19px">小熊店長花了 <b>${S.day}</b> 天，把「${D.n}」的夢想一點一點養大了。</p><div class="stat"><span>賣出 ${S.cups} 杯飲料</span><span>店鋪 Lv${S.level}</span><span>學習手帳 ${cs.length}/${Object.keys(K).length} 張</span></div><small>${cs.map(k=>K[k][0]).join('、')}</small><p><b>想一想：</b>什麼時候你覺得決定做得最好？如果再玩一次，你會改變什麼？</p><button class="pri" onclick="again()">再玩一次</button> <button onclick="showBook()">📒 看手帳</button>`}
+function again(){try{localStorage.removeItem(SAVE)}catch(e){}S=fresh();render()}
+/* --- boot --- */
+function boot(sv){S=sv&&sv.phase?sv:fresh();if(S.phase==='open')S.phase='menu';requestAnimationFrame(frame);
+if(S.phase!=='story'&&S.phase!=='dream'&&S.phase!=='how'&&S.phase!=='end'&&S.day>=1&&sv){render();return}render()}
+(function(){const h=window.claude?.hot;if(h&&h.ready){h.ready(d=>boot(d&&d.S))}else{let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
+ if(sv&&sv.phase&&sv.phase!=='story'&&sv.phase!=='end'&&sv.phase!=='dream'&&sv.phase!=='how'){S=sv;if(S.phase==='open')S.phase='menu';requestAnimationFrame(frame);render();modal(`<h2>歡迎回來，小店長！</h2><p>要繼續第 ${S.day} 天，還是重新開始？</p><button class="pri" onclick="closeM()">繼續遊戲</button><button onclick="again();closeM()">重新開始</button>`)}else boot(null)}})();
+</script></body></html>
